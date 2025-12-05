@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Analytics Training Platform</title>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100%;
+      height: 100%;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .app-container {
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 24px 32px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-left h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #1a202c;
+      font-weight: 700;
+    }
+
+    .header-left p {
+      margin: 4px 0 0 0;
+      font-size: 14px;
+      color: #718096;
+    }
+
+    .progress-indicator {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f7fafc;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .progress-bar-container {
+      width: 200px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #4a5568;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 40px 32px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .navigation {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .nav-card {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 3px solid transparent;
+    }
+
+    .nav-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-color: #667eea;
+    }
+
+    .nav-card.completed {
+      border-color: #48bb78;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fff4 100%);
+    }
+
+    .nav-card.active {
+      border-color: #667eea;
+      background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+    }
+
+    .nav-card.locked {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .nav-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      color: #1a202c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-card p {
+      margin: 0;
+      color: #718096;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .status-badge.completed {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+
+    .status-badge.in-progress {
+      background: #bee3f8;
+      color: #2c5282;
+    }
+
+    .status-badge.locked {
+      background: #e2e8f0;
+      color: #4a5568;
+    }
+
+    .content-view {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      display: none;
+    }
+
+    .content-view.active {
+      display: block;
+    }
+
+    .content-header {
+      border-bottom: 3px solid #e2e8f0;
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+    }
+
+    .content-header h2 {
+      margin: 0 0 8px 0;
+      font-size: 32px;
+      color: #1a202c;
+    }
+
+    .content-header p {
+      margin: 0;
+      color: #718096;
+      font-size: 16px;
+    }
+
+    .lesson-content h3 {
+      color: #2d3748;
+      font-size: 24px;
+      margin: 32px 0 16px 0;
+    }
+
+    .lesson-content h4 {
+      color: #4a5568;
+      font-size: 18px;
+      margin: 24px 0 12px 0;
+    }
+
+    .lesson-content p, .lesson-content li {
+      color: #4a5568;
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 12px 0;
+    }
+
+    .lesson-content ul {
+      padding-left: 24px;
+      margin: 16px 0;
+    }
+
+    .lesson-content li {
+      margin: 8px 0;
+    }
+
+    .code-block {
+      background: #f7fafc;
+      color: #000000;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 20px 0;
+      border-left: 4px solid #667eea;
+      white-space: pre-wrap;
+    }
+
+    .info-box {
+      background: #eef2ff;
+      border-left: 4px solid #667eea;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+
+    .info-box h4 {
+      margin: 0 0 8px 0;
+      color: #4c51bf;
+    }
+
+    .quiz-question {
+      background: #f7fafc;
+      padding: 24px;
+      border-radius: 12px;
+      margin: 24px 0;
+      border: 2px solid #e2e8f0;
+    }
+
+    .quiz-question h4 {
+      margin: 0 0 16px 0;
+      color: #2d3748;
+      font-size: 18px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-option {
+      background: white;
+      padding: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid #e2e8f0;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-option:hover {
+      border-color: #667eea;
+      background: #eef2ff;
+    }
+
+    .quiz-option.selected {
+      border-color: #667eea;
+      background: #eef2ff;
+    }
+
+    .quiz-option.correct {
+      border-color: #48bb78;
+      background: #f0fff4;
+    }
+
+    .quiz-option.incorrect {
+      border-color: #f56565;
+      background: #fff5f5;
+    }
+
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #cbd5e0;
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .quiz-option.selected .radio-circle {
+      border-color: #667eea;
+    }
+
+    .quiz-option.selected .radio-circle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      background: #667eea;
+      border-radius: 50%;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #2d3748;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e0;
+    }
+
+    .btn-success {
+      background: #48bb78;
+      color: white;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #38a169;
+      transform: translateY(-2px);
+    }
+
+    .practice-input {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: 'Courier New', monospace;
+      margin: 16px 0;
+      background: #f7fafc;
+    }
+
+    .practice-input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+    }
+
+    .feedback-message {
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-weight: 500;
+    }
+
+    .feedback-message.success {
+      background: #c6f6d5;
+      color: #22543d;
+      border: 2px solid #48bb78;
+    }
+
+    .feedback-message.error {
+      background: #fed7d7;
+      color: #742a2a;
+      border: 2px solid #f56565;
+    }
+
+    .certificate-container {
+      background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+      border: 8px solid #667eea;
+      border-radius: 16px;
+      padding: 60px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      margin: 40px 0;
+    }
+
+    .certificate-container h2 {
+      font-size: 42px;
+      color: #1a202c;
+      margin: 0 0 12px 0;
+    }
+
+    .certificate-container h3 {
+      font-size: 28px;
+      color: #667eea;
+      margin: 24px 0;
+      font-weight: 700;
+    }
+
+    .certificate-container p {
+      font-size: 16px;
+      color: #4a5568;
+      line-height: 1.8;
+      margin: 16px 0;
+    }
+
+    .certificate-list {
+      text-align: left;
+      max-width: 600px;
+      margin: 24px auto;
+    }
+
+    .project-section {
+      background: #f7fafc;
+      padding: 28px;
+      border-radius: 12px;
+      margin: 24px 0;
+      border-left: 4px solid #667eea;
+    }
+
+    .project-section h3 {
+      color: #2d3748;
+      margin-top: 0;
+    }
+
+    .project-task {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 16px 0;
+      border: 2px solid #e2e8f0;
+    }
+
+    .project-task h4 {
+      margin: 0 0 12px 0;
+      color: #4a5568;
+    }
+
+    textarea.practice-input {
+      min-height: 200px;
+      resize: vertical;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-button:hover {
+      gap: 12px;
+      color: #764ba2;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 20px;
+      }
+
+      .header-left h1 {
+        font-size: 22px;
+      }
+
+      .progress-bar-container {
+        width: 150px;
+      }
+
+      .main-content {
+        padding: 24px 16px;
+      }
+
+      .content-view {
+        padding: 24px;
+      }
+
+      .navigation {
+        grid-template-columns: 1fr;
+      }
+
+      .certificate-container {
+        padding: 32px 20px;
+      }
+
+      .certificate-container h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <div class="app-container">
+   <header class="header">
+    <div class="header-left">
+     <h1 id="platform-title">Data Analytics Training Platform</h1>
+     <p id="welcome-message">Master the skills needed for data analyst roles</p>
+    </div>
+    <div class="progress-indicator">
+     <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progress-bar"></div>
+     </div>
+     <span class="progress-text" id="progress-text">0% Complete</span>
+    </div>
+   </header>
+   <main class="main-content">
+    <div id="dashboard-view" class="content-view active">
+     <div class="content-header">
+      <h2>Your Learning Path</h2>
+      <p>Complete all modules and the final project to earn your certificate</p>
+     </div>
+     <div class="navigation" id="module-navigation"></div>
+    </div>
+
+    <div id="module-view" class="content-view">
+     <a class="back-button" id="back-to-dashboard">← Back to Dashboard</a>
+     <div id="module-content"></div>
+    </div>
+
+    <div id="certificate-view" class="content-view">
+     <div class="certificate-container">
+      <h2>🎓 Congratulations!</h2>
+      <h3 id="certificate-title">Certificate of Completion</h3>
+      <p><strong>You have officially completed the Data Analytics Training Program.</strong></p>
+      <p>This certificate is awarded to learners who successfully completed:</p>
+      <div class="certificate-list">
+       <ul>
+        <li>Module 1: Data Analytics Foundations</li>
+        <li>Module 2: Intermediate Analytics</li>
+        <li>Module 3: Advanced Analytics</li>
+        <li>The Final Project Job Simulation</li>
+       </ul>
+      </div>
+      <p><strong>You now have the core skills needed for entry level data analysis roles.</strong></p>
+      <p style="margin-top: 32px; font-style: italic;">Download or screenshot this certificate for your portfolio.</p>
+      <div class="button-group" style="justify-content: center; margin-top: 40px;">
+       <button class="btn btn-primary" id="back-to-dashboard-cert">Return to Dashboard</button>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div>
+
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = "da_training_user_state_v1";
+
+    const courseData = {
+      modules: [
+        {
+          id: 1,
+          title: "Module 1: Foundations",
+          description: "Learn data analytics fundamentals and core concepts",
+          lessons: [
+            {
+              title: "What is Data Analytics",
+              content: `
+                <h3>What is Data Analytics</h3>
+                <p>Data analytics is the process of examining data to find patterns and insights. It helps people make better decisions based on facts instead of guesses.</p>
+
+                <h4>Why Data Analytics Matters</h4>
+                <ul>
+                  <li>Helps businesses understand customer behavior</li>
+                  <li>Shows trends and patterns over time</li>
+                  <li>Supports data driven decisions</li>
+                  <li>Improves processes and saves money</li>
+                </ul>
+
+                <h4>Types of Data Analytics</h4>
+                <div class="info-box">
+                  <h4>Descriptive Analytics</h4>
+                  <p>Answers "What happened". Looks at historical data to summarize results.</p>
+                </div>
+                <div class="info-box">
+                  <h4>Diagnostic Analytics</h4>
+                  <p>Answers "Why did it happen". Looks for reasons behind the results.</p>
+                </div>
+                <div class="info-box">
+                  <h4>Predictive Analytics</h4>
+                  <p>Answers "What might happen". Uses patterns to make simple forecasts.</p>
+                </div>
+                <div class="info-box">
+                  <h4>Prescriptive Analytics</h4>
+                  <p>Answers "What should we do". Suggests actions based on the data.</p>
+                </div>
+              `
+            },
+            {
+              title: "Key Metrics and KPIs",
+              content: `
+                <h3>Key Metrics and KPIs</h3>
+                <p>A KPI is a Key Performance Indicator. It is a number that shows how well something important is doing.</p>
+
+                <h4>Common Business KPIs</h4>
+                <ul>
+                  <li><strong>Revenue:</strong> How much money comes in from sales</li>
+                  <li><strong>Conversion Rate:</strong> Percent of visitors who complete a goal, like buying</li>
+                  <li><strong>Customer Acquisition Cost (CAC):</strong> Money spent to get a new customer</li>
+                  <li><strong>Customer Lifetime Value (CLV):</strong> Total money a customer is expected to spend</li>
+                  <li><strong>Churn Rate:</strong> Percent of customers who stop using a product or service</li>
+                </ul>
+
+                <h4>Leading and Lagging Indicators</h4>
+                <p><strong>Leading indicators</strong> point toward what may happen in the future, like number of leads.</p>
+                <p><strong>Lagging indicators</strong> measure what already happened, like last month revenue.</p>
+              `
+            },
+            {
+              title: "Introduction to Excel",
+              content: `
+                <h3>Introduction to Excel</h3>
+                <p>Excel is a spreadsheet tool that lets you store, clean, and analyze data in tables.</p>
+
+                <h4>Essential Excel Functions</h4>
+
+                <div class="code-block">=SUM(A1:A10)
+Adds all values in cells A1 through A10</div>
+
+                <div class="code-block">=AVERAGE(B1:B20)
+Calculates the average of values in cells B1 through B20</div>
+
+                <div class="code-block">=IF(C1>100, "High", "Low")
+Returns "High" if C1 is greater than 100, otherwise "Low"</div>
+
+                <div class="code-block">=VLOOKUP(D1, A1:B100, 2, FALSE)
+Looks up D1 in column A and returns the matching value from column B</div>
+
+                <div class="code-block">=COUNTIF(E1:E50, ">50")
+Counts how many cells in E1:E50 contain values greater than 50</div>
+
+                <h4>Good Data Layout in Excel</h4>
+                <ul>
+                  <li>Use the first row for headers</li>
+                  <li>Keep one type of data per column</li>
+                  <li>Avoid random blank rows in the middle of your table</li>
+                  <li>Use consistent formats for dates and numbers</li>
+                </ul>
+              `
+            }
+          ],
+          practice: {
+            title: "Practice: Excel Average",
+            description: "Write an Excel formula to calculate the average of sales values in cells B2 through B50.",
+            solution: "=AVERAGE(B2:B50)",
+            hint: "Use the AVERAGE function and give it the range B2:B50.",
+            explanation: `
+              <ol>
+                <li>First, find the cells that hold the sales values. In this case it is B2 through B50.</li>
+                <li>Excel has a built in function that calculates the average. That function is <code>AVERAGE</code>.</li>
+                <li>You place the cell range inside the function, inside parentheses.</li>
+                <li>So you combine the function name and the range: <code>=AVERAGE(B2:B50)</code>.</li>
+              </ol>
+            `
+          },
+          quiz: [
+            {
+              question: "What is the main goal of data analytics",
+              options: [
+                "To decorate dashboards",
+                "To guess what leaders want",
+                "To examine data and support better decisions",
+                "To remove all human workers"
+              ],
+              correct: 2
+            },
+            {
+              question: "Which type of analytics answers the question What happened",
+              options: [
+                "Predictive analytics",
+                "Descriptive analytics",
+                "Prescriptive analytics",
+                "Diagnostic analytics"
+              ],
+              correct: 1
+            },
+            {
+              question: "Which of these is a KPI",
+              options: [
+                "The color of the logo",
+                "Monthly revenue from online sales",
+                "Number of chairs in the office",
+                "Wall paint color"
+              ],
+              correct: 1
+            }
+          ]
+        },
+        {
+          id: 2,
+          title: "Module 2: Intermediate Analytics",
+          description: "Master SQL queries and data visualization techniques",
+          lessons: [
+            {
+              title: "Introduction to SQL",
+              content: `
+                <h3>Introduction to SQL</h3>
+                <p>SQL is a language for working with data stored in databases. It lets you select, filter, and join data.</p>
+
+                <h4>Basic SQL Commands</h4>
+
+                <div class="code-block">SELECT * FROM customers;
+-- Get all columns from customers</div>
+
+                <div class="code-block">SELECT name, email FROM customers
+WHERE age > 25;
+-- Get name and email for customers older than 25</div>
+
+                <div class="code-block">SELECT region, COUNT(*) AS customer_count
+FROM customers
+GROUP BY region;
+-- Count customers in each region</div>
+
+                <div class="code-block">SELECT customers.name, orders.total
+FROM customers
+JOIN orders ON customers.id = orders.customer_id;
+-- Combine customers and orders</div>
+              `
+            },
+            {
+              title: "Data Visualization Principles",
+              content: `
+                <h3>Data Visualization Principles</h3>
+                <p>Data visualizations turn rows of numbers into charts people can understand quickly.</p>
+
+                <h4>Common Chart Types</h4>
+                <div class="info-box">
+                  <h4>Bar chart</h4>
+                  <p>Compare categories, such as sales by region.</p>
+                </div>
+                <div class="info-box">
+                  <h4>Line chart</h4>
+                  <p>Show trends over time, such as revenue by month.</p>
+                </div>
+                <div class="info-box">
+                  <h4>Scatter plot</h4>
+                  <p>Show relationships between two numbers, such as ad spend and sales.</p>
+                </div>
+              `
+            },
+            {
+              title: "Working with Joins",
+              content: `
+                <h3>Working with Joins</h3>
+                <p>Joins connect rows from two tables using a key, such as customer id.</p>
+
+                <h4>Inner join</h4>
+                <div class="code-block">SELECT c.name, o.total
+FROM customers c
+INNER JOIN orders o ON c.id = o.customer_id;</div>
+
+                <h4>Left join</h4>
+                <div class="code-block">SELECT c.name, o.total
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id;</div>
+              `
+            }
+          ],
+          practice: {
+            title: "Practice: SQL Query",
+            description: "Write a SQL query to find all customers from the West region who have placed more than three orders.",
+            solution: "SELECT customers.name FROM customers JOIN orders ON customers.id = orders.customer_id WHERE customers.region = 'West' GROUP BY customers.name HAVING COUNT(*) > 3",
+            hint: "Join customers and orders, filter region = 'West', group by customer, then use HAVING for order count.",
+            explanation: `
+              <ol>
+                <li>You need both customer information and order counts, so you join <code>customers</code> and <code>orders</code> on the id:</li>
+                <li><code>FROM customers JOIN orders ON customers.id = orders.customer_id</code></li>
+                <li>Only keep customers in the West region, so add a WHERE filter:</li>
+                <li><code>WHERE customers.region = 'West'</code></li>
+                <li>You want customers who placed more than three orders, so you group by customer name and count rows:</li>
+                <li><code>GROUP BY customers.name HAVING COUNT(*) > 3</code></li>
+                <li>Put it together with a SELECT on customer name:</li>
+                <li><code>SELECT customers.name FROM customers JOIN orders ON customers.id = orders.customer_id WHERE customers.region = 'West' GROUP BY customers.name HAVING COUNT(*) > 3</code></li>
+              </ol>
+            `
+          },
+          quiz: [
+            {
+              question: "Which clause filters grouped rows in SQL",
+              options: ["WHERE", "HAVING", "GROUP BY", "ORDER BY"],
+              correct: 1
+            },
+            {
+              question: "Which chart is best for showing a trend over time",
+              options: ["Pie chart", "Bar chart", "Line chart", "Scatter plot"],
+              correct: 2
+            },
+            {
+              question: "What does an INNER JOIN return",
+              options: [
+                "All rows from both tables",
+                "Rows that match in both tables",
+                "Rows from the left table only",
+                "Rows from the right table only"
+              ],
+              correct: 1
+            }
+          ]
+        },
+        {
+          id: 3,
+          title: "Module 3: Advanced Analytics",
+          description: "Learn advanced techniques and statistical concepts",
+          lessons: [
+            {
+              title: "Statistical Foundations",
+              content: `
+                <h3>Statistical Foundations</h3>
+                <p>Statistics helps you summarize data and decide if patterns are real.</p>
+
+                <h4>Mean, median, mode</h4>
+                <ul>
+                  <li>Mean: the average value</li>
+                  <li>Median: the middle value in sorted data</li>
+                  <li>Mode: the most common value</li>
+                </ul>
+
+                <h4>Spread</h4>
+                <ul>
+                  <li>Range: max minus min</li>
+                  <li>Standard deviation: how far values are from the mean on average</li>
+                </ul>
+              `
+            },
+            {
+              title: "A/B Testing Basics",
+              content: `
+                <h3>A/B Testing Basics</h3>
+                <p>A/B testing compares two versions of something to see which performs better.</p>
+              `
+            },
+            {
+              title: "Advanced Excel Techniques",
+              content: `
+                <h3>Advanced Excel Techniques</h3>
+                <p>Use powerful Excel formulas to handle more complex analysis.</p>
+
+                <h4>IF and AND together</h4>
+                <div class="code-block">=IF(AND(B2>100, C2="West"), "High Priority", "Normal")</div>
+              `
+            }
+          ],
+          practice: {
+            title: "Practice: High Priority Orders",
+            description: "Write an Excel formula using IF and AND to flag any order over 100 dollars from the West region as High Priority, otherwise Normal. Assume amount is in B2 and region is in C2.",
+            solution: '=IF(AND(B2>100, C2="West"), "High Priority", "Normal")',
+            hint: 'Use IF, and inside it use AND to check B2>100 and C2="West".',
+            explanation: `
+              <ol>
+                <li>You must check two conditions: the amount is greater than 100, and the region is West.</li>
+                <li>The <code>AND</code> function checks several conditions at once and returns TRUE only when all are true.</li>
+                <li>So you write <code>AND(B2>100, C2="West")</code> to test both conditions.</li>
+                <li>Then you wrap that in an <code>IF</code> function that returns the label you want.</li>
+                <li>The full formula is <code>=IF(AND(B2>100, C2="West"), "High Priority", "Normal")</code>.</li>
+              </ol>
+            `
+          },
+          quiz: [
+            {
+              question: "Which measure is most stable when there are extreme outliers",
+              options: ["Mean", "Median", "Mode", "Range"],
+              correct: 1
+            },
+            {
+              question: "In A/B testing, statistical significance means",
+              options: [
+                "The test ran for a long time",
+                "The result is unlikely due to random chance",
+                "Version B always wins",
+                "Sample size was tiny"
+              ],
+              correct: 1
+            },
+            {
+              question: "Which Excel function is a modern replacement for VLOOKUP",
+              options: ["HLOOKUP", "INDEX", "XLOOKUP", "SUMIF"],
+              correct: 2
+            }
+          ]
+        },
+        {
+          id: 4,
+          title: "Final Project",
+          description: "Complete a job simulation for BrightCart",
+          isFinalProject: true,
+          content: `
+            <div class="content-header">
+              <h2>Final Project: Data Analyst Job Simulation</h2>
+              <p>Use what you learned to handle a realistic analyst style assignment.</p>
+            </div>
+
+            <div class="lesson-content">
+              <h3>Scenario</h3>
+              <p>You are a Junior Data Analyst at a fictional ecommerce company called BrightCart. Leadership wants to understand customers, sales, and delivery performance.</p>
+
+              <h3>Tables</h3>
+              <div class="project-section">
+                <h3>customers</h3>
+                <ul>
+                  <li>customer_id</li>
+                  <li>name</li>
+                  <li>age</li>
+                  <li>region</li>
+                </ul>
+              </div>
+              <div class="project-section">
+                <h3>orders</h3>
+                <ul>
+                  <li>order_id</li>
+                  <li>customer_id</li>
+                  <li>order_date</li>
+                  <li>status (On Time or Late)</li>
+                  <li>total_amount</li>
+                </ul>
+              </div>
+
+              <div class="project-section">
+                <h3>Your Task</h3>
+                <p>Write a short summary that explains what you would analyze, which KPIs you would track, and what questions you would answer with SQL and Excel.</p>
+              </div>
+
+              <div class="project-section">
+                <h3>Analyst Summary</h3>
+                <textarea id="project-report" class="practice-input" placeholder="Write your analyst summary report here..."></textarea>
+                <div id="project-feedback"></div>
+                <div class="button-group">
+                  <button class="btn btn-success" id="submit-project">Submit Final Report</button>
+                </div>
+              </div>
+            </div>
+          `
+        }
+      ]
+    };
+
+    let currentUserData = null;
+    let currentModule = null;
+    let currentLesson = 0;
+    let quizAnswers = [];
+    let isLoading = false;
+    let practiceAttempts = {};
+
+    function loadUserData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveUserData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function initializeUserData() {
+      currentUserData = loadUserData();
+      if (!currentUserData) {
+        currentUserData = {
+          user_id: "user_" + Date.now(),
+          current_module: 1,
+          module1_quiz_score: 0,
+          module2_quiz_score: 0,
+          module3_quiz_score: 0,
+          project_submitted: false,
+          completed_lessons: "",
+          last_updated: new Date().toISOString()
+        };
+        saveUserData(currentUserData);
+      }
+    }
+
+    function updateProgress(updates) {
+      currentUserData = {
+        ...currentUserData,
+        ...updates,
+        last_updated: new Date().toISOString()
+      };
+      saveUserData(currentUserData);
+      updateUI();
+    }
+
+    function calculateProgress() {
+      if (!currentUserData) return 0;
+
+      let completed = 0;
+      const totalItems = 13;
+
+      const lessons = currentUserData.completed_lessons
+        ? currentUserData.completed_lessons.split(",").filter(Boolean)
+        : [];
+      completed += lessons.length;
+
+      if (currentUserData.module1_quiz_score > 0) completed++;
+      if (currentUserData.module2_quiz_score > 0) completed++;
+      if (currentUserData.module3_quiz_score > 0) completed++;
+
+      if (currentUserData.project_submitted) completed++;
+
+      return Math.round((completed / totalItems) * 100);
+    }
+
+    function updateUI() {
+      const progress = calculateProgress();
+      const bar = document.getElementById("progress-bar");
+      const text = document.getElementById("progress-text");
+
+      if (bar) bar.style.width = progress + "%";
+      if (text) text.textContent = progress + "% Complete";
+
+      renderModuleNavigation();
+    }
+
+    function renderModuleNavigation() {
+      const nav = document.getElementById("module-navigation");
+      if (!nav) return;
+
+      nav.innerHTML = courseData.modules
+        .map((module) => {
+          let statusClass = "locked";
+          let statusText = "🔒 Locked";
+
+          if (!currentUserData) {
+            if (module.id === 1) {
+              statusClass = "in-progress";
+              statusText = "📚 Start here";
+            }
+          } else {
+            if (module.isFinalProject) {
+              if (currentUserData.project_submitted) {
+                statusClass = "completed";
+                statusText = "✅ Completed";
+              } else if (currentUserData.current_module >= 4) {
+                statusClass = "in-progress";
+                statusText = "📝 In progress";
+              }
+            } else {
+              const score =
+                currentUserData["module" + module.id + "_quiz_score"] || 0;
+
+              if (score > 0) {
+                statusClass = "completed";
+                statusText = "✅ Completed (" + score + ")";
+              } else if (module.id === currentUserData.current_module) {
+                statusClass = "in-progress";
+                statusText = "📚 In progress";
+              } else if (module.id < currentUserData.current_module) {
+                statusClass = "in-progress";
+                statusText = "📚 Available";
+              }
+            }
+          }
+
+          const isLocked = statusClass === "locked";
+
+          return `
+            <div class="nav-card ${statusClass}" ${
+              isLocked ? "" : `onclick="openModule(${module.id})"`
+            }>
+              <h3>${module.title}</h3>
+              <p>${module.description}</p>
+              <span class="status-badge ${statusClass}">${statusText}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.openModule = function (moduleId) {
+      const found = courseData.modules.find((m) => m.id === moduleId);
+      if (!found) return;
+
+      if (found.isFinalProject) {
+        if (currentUserData.current_module < 4 && !currentUserData.project_submitted) {
+          return;
+        }
+      } else {
+        if (moduleId > currentUserData.current_module) {
+          return;
+        }
+      }
+
+      currentModule = found;
+      currentLesson = 0;
+      quizAnswers = [];
+
+      if (currentModule.isFinalProject) {
+        renderFinalProject();
+      } else {
+        renderModuleContent();
+      }
+
+      showView("module-view");
+    };
+
+    function renderModuleContent() {
+      const content = document.getElementById("module-content");
+      if (!content || !currentModule) return;
+
+      const lesson = currentModule.lessons[currentLesson];
+
+      content.innerHTML = `
+        <div class="content-header">
+          <h2>${currentModule.title}</h2>
+          <p>Lesson ${currentLesson + 1} of ${currentModule.lessons.length}</p>
+        </div>
+
+        <div class="lesson-content">
+          ${lesson.content}
+        </div>
+
+        <div class="button-group">
+          ${
+            currentLesson > 0
+              ? '<button class="btn btn-secondary" onclick="previousLesson()">← Previous Lesson</button>'
+              : ""
+          }
+          ${
+            currentLesson < currentModule.lessons.length - 1
+              ? '<button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>'
+              : '<button class="btn btn-primary" onclick="showPractice()">Continue to Practice →</button>'
+          }
+        </div>
+      `;
+    }
+
+    window.nextLesson = function () {
+      if (!currentModule) return;
+      if (currentLesson < currentModule.lessons.length - 1) {
+        markLessonComplete();
+        currentLesson++;
+        renderModuleContent();
+        window.scrollTo(0, 0);
+      }
+    };
+
+    window.previousLesson = function () {
+      if (!currentModule) return;
+      if (currentLesson > 0) {
+        currentLesson--;
+        renderModuleContent();
+        window.scrollTo(0, 0);
+      }
+    };
+
+    window.showPractice = function () {
+      markLessonComplete();
+      renderPractice();
+      window.scrollTo(0, 0);
+    };
+
+    function markLessonComplete() {
+      if (!currentUserData || !currentModule) return;
+      const key = "m" + currentModule.id + "l" + currentLesson;
+      const list = currentUserData.completed_lessons
+        ? currentUserData.completed_lessons.split(",").filter(Boolean)
+        : [];
+      if (!list.includes(key)) {
+        list.push(key);
+        updateProgress({ completed_lessons: list.join(",") });
+      }
+    }
+
+    function renderPractice() {
+      const content = document.getElementById("module-content");
+      if (!content || !currentModule) return;
+
+      practiceAttempts[currentModule.id] = 0;
+
+      content.innerHTML = `
+        <div class="content-header">
+          <h2>${currentModule.title}</h2>
+          <p>Practice Exercise</p>
+        </div>
+
+        <div class="lesson-content">
+          <h3>${currentModule.practice.title}</h3>
+          <p>${currentModule.practice.description}</p>
+
+          <input type="text" id="practice-answer" class="practice-input" placeholder="Enter your answer here...">
+          <div id="practice-feedback"></div>
+
+          <div class="button-group">
+            <button class="btn btn-primary" id="check-practice-btn" onclick="checkPractice()">Check Answer</button>
+            <button class="btn btn-secondary" id="show-hint-btn" onclick="showHint()">Show Hint</button>
+            <button class="btn btn-primary" id="continue-quiz-btn" onclick="showQuiz()" disabled>Continue to Quiz →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function enableContinueQuiz() {
+      const btn = document.getElementById("continue-quiz-btn");
+      if (btn) btn.disabled = false;
+    }
+
+    function disableContinueQuiz() {
+      const btn = document.getElementById("continue-quiz-btn");
+      if (btn) btn.disabled = true;
+    }
+
+    window.checkPractice = function () {
+      if (!currentModule) return;
+
+      const input = document.getElementById("practice-answer");
+      if (!input) return;
+
+      const answer = input.value.trim();
+      const solutionNorm = currentModule.practice.solution
+        .toLowerCase()
+        .replace(/\s+/g, "");
+      const userNorm = answer.toLowerCase().replace(/\s+/g, "");
+
+      const moduleId = currentModule.id;
+      if (practiceAttempts[moduleId] == null) {
+        practiceAttempts[moduleId] = 0;
+      }
+
+      if (userNorm === solutionNorm) {
+        practiceAttempts[moduleId] = 0;
+        showFeedback("✅ Correct. Nice work.", "success", "practice-feedback");
+        enableContinueQuiz();
+      } else {
+        practiceAttempts[moduleId] += 1;
+
+        if (practiceAttempts[moduleId] >= 3) {
+          const explanation = currentModule.practice.explanation || "";
+          const message = `
+            ❌ That is not correct.<br><br>
+            Here is a step by step walkthrough of one correct answer:
+            ${explanation}
+            <p><strong>Final answer:</strong> <code>${currentModule.practice.solution}</code></p>
+          `;
+          showFeedback(message, "error", "practice-feedback");
+          enableContinueQuiz();
+        } else {
+          showFeedback(
+            "Not quite right. Try again. Attempts so far: " +
+              practiceAttempts[moduleId] +
+              " of 3.",
+            "error",
+            "practice-feedback"
+          );
+          disableContinueQuiz();
+        }
+      }
+    };
+
+    window.showHint = function () {
+      if (!currentModule) return;
+      showFeedback(
+        "💡 Hint: " + currentModule.practice.hint,
+        "success",
+        "practice-feedback"
+      );
+    };
+
+    window.showQuiz = function () {
+      renderQuiz();
+      window.scrollTo(0, 0);
+    };
+
+    function renderQuiz() {
+      const content = document.getElementById("module-content");
+      if (!content || !currentModule) return;
+
+      quizAnswers = new Array(currentModule.quiz.length).fill(null);
+
+      content.innerHTML = `
+        <div class="content-header">
+          <h2>${currentModule.title}</h2>
+          <p>Module Quiz</p>
+        </div>
+
+        <div class="lesson-content">
+          <h3>Test Your Knowledge</h3>
+          <p>Answer all questions to complete this module.</p>
+
+          ${currentModule.quiz
+            .map((q, qIndex) => {
+              return `
+                <div class="quiz-question" id="question-${qIndex}">
+                  <h4>Question ${qIndex + 1}: ${q.question}</h4>
+                  <div class="quiz-options">
+                    ${q.options
+                      .map(
+                        (option, oIndex) => `
+                        <div class="quiz-option" onclick="selectAnswer(${qIndex}, ${oIndex})">
+                          <div class="radio-circle"></div>
+                          <span>${option}</span>
+                        </div>
+                      `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+
+          <div id="quiz-feedback"></div>
+
+          <div class="button-group">
+            <button class="btn btn-success" id="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectAnswer = function (questionIndex, optionIndex) {
+      if (!currentModule) return;
+      quizAnswers[questionIndex] = optionIndex;
+
+      const question = document.getElementById("question-" + questionIndex);
+      if (!question) return;
+      const options = question.querySelectorAll(".quiz-option");
+      options.forEach((opt, idx) => {
+        if (idx === optionIndex) {
+          opt.classList.add("selected");
+        } else {
+          opt.classList.remove("selected");
+        }
+      });
+    };
+
+    window.submitQuiz = function () {
+      if (!currentModule) return;
+      if (quizAnswers.includes(null)) {
+        showFeedback(
+          "Please answer all questions before submitting.",
+          "error",
+          "quiz-feedback"
+        );
+        return;
+      }
+      if (isLoading) return;
+      isLoading = true;
+
+      let score = 0;
+      currentModule.quiz.forEach((q, idx) => {
+        if (quizAnswers[idx] === q.correct) {
+          score++;
+        }
+      });
+
+      currentModule.quiz.forEach((q, qIndex) => {
+        const question = document.getElementById("question-" + qIndex);
+        if (!question) return;
+        const options = question.querySelectorAll(".quiz-option");
+        options.forEach((opt, oIndex) => {
+          opt.style.pointerEvents = "none";
+          if (oIndex === q.correct) {
+            opt.classList.add("correct");
+          } else if (
+            oIndex === quizAnswers[qIndex] &&
+            oIndex !== q.correct
+          ) {
+            opt.classList.add("incorrect");
+          }
+        });
+      });
+
+      let message;
+      let type;
+      if (score >= Math.ceil(currentModule.quiz.length * 0.6)) {
+        message =
+          "🎉 You scored " +
+          score +
+          " out of " +
+          currentModule.quiz.length +
+          ". The next module is now unlocked.";
+        type = "success";
+      } else {
+        message =
+          "You scored " +
+          score +
+          " out of " +
+          currentModule.quiz.length +
+          ". You can still move forward, but it may help to review this module again.";
+        type = "error";
+      }
+
+      showFeedback(message, type, "quiz-feedback");
+
+      const updates = {};
+      if (!currentModule.isFinalProject) {
+        updates["module" + currentModule.id + "_quiz_score"] = score;
+        if (currentUserData.current_module === currentModule.id) {
+          updates.current_module = currentModule.id + 1;
+        }
+      }
+
+      updateProgress(updates);
+
+      const submitBtn = document.getElementById("submit-quiz");
+      if (submitBtn) submitBtn.disabled = true;
+
+      setTimeout(() => {
+        isLoading = false;
+        showView("dashboard-view");
+      }, 2500);
+    };
+
+    function renderFinalProject() {
+      const content = document.getElementById("module-content");
+      if (!content || !currentModule) return;
+
+      content.innerHTML = currentModule.content;
+
+      const btn = document.getElementById("submit-project");
+      if (btn) {
+        btn.addEventListener("click", submitFinalProject);
+      }
+    }
+
+    function submitFinalProject() {
+      const textarea = document.getElementById("project-report");
+      if (!textarea) return;
+
+      const text = textarea.value.trim();
+      if (text.length < 100) {
+        showFeedback(
+          "Please write a bit more detail in your report. Aim for at least a short paragraph.",
+          "error",
+          "project-feedback"
+        );
+        return;
+      }
+
+      updateProgress({ project_submitted: true });
+      showFeedback(
+        "✅ Project submitted. You have completed the program.",
+        "success",
+        "project-feedback"
+      );
+
+      setTimeout(() => {
+        showView("certificate-view");
+      }, 2000);
+    }
+
+    function showFeedback(message, type, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML =
+        '<div class="feedback-message ' + type + '">' + message + "</div>";
+    }
+
+    function showView(viewId) {
+      const views = document.querySelectorAll(".content-view");
+      views.forEach((v) => v.classList.remove("active"));
+      const target = document.getElementById(viewId);
+      if (target) {
+        target.classList.add("active");
+      }
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById("back-to-dashboard").addEventListener("click", () => {
+      showView("dashboard-view");
+    });
+
+    document
+      .getElementById("back-to-dashboard-cert")
+      .addEventListener("click", () => {
+        showView("dashboard-view");
+      });
+
+    function init() {
+      initializeUserData();
+      updateUI();
+    }
+
+    init();
+  </script>
+ </body>
+</html>
